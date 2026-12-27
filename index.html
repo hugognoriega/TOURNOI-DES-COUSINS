@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FC 26 Draft — Flo vs Hugo</title>
+  <meta name="theme-color" content="#0b132b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FC 26 Draft" />
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 160'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='24' y1='14' x2='116' y2='146' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='45%25' stop-color='%23eab308'/%3E%3Cstop offset='100%25' stop-color='%23a16207'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M44 42 C32 36 35 16 20 16 C6 16 7 68 53 120 M96 42 C108 36 105 16 120 16 C134 16 133 68 87 120' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='70' cy='58' r='26' fill='url(%23g)'/%3E%3Cpath d='M48 70 L92 70 L83 128 H57 Z' fill='url(%23g)'/%3E%3Cpath d='M52 128 H88 L95 148 H45 Z' fill='%23047857' stroke='%23eab308' stroke-width='2'/%3E%3C/svg%3E" />
+  <link id="appTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 160'%3E%3Crect width='140' height='160' rx='28' fill='%230d1f12'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='24' y1='14' x2='116' y2='146' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='45%25' stop-color='%23eab308'/%3E%3Cstop offset='100%25' stop-color='%23a16207'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M44 42 C32 36 35 16 20 16 C6 16 7 68 53 120 M96 42 C108 36 105 16 120 16 C134 16 133 68 87 120' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='70' cy='58' r='26' fill='url(%23g)'/%3E%3Cpath d='M48 70 L92 70 L83 128 H57 Z' fill='url(%23g)'/%3E%3Cpath d='M52 128 H88 L95 148 H45 Z' fill='%23047857' stroke='%23eab308' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,700;1,700&family=Graduate&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #1b3015;
+      --bg-1: #2b4a21;
+      --bg-2: #385e2b;
+      --card: rgba(12, 24, 14, 0.78);
+      --border: rgba(250, 204, 21, 0.28);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --navy: #0c2340;
+      --gold: #facc15;
+      --gold-2: #eab308;
+      --flo: #facc15;
+      --hugo: #f8fafc;
+      --danger: #f43f5e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: #26421d;
+      background-image:
+        radial-gradient(ellipse at 50% 45%, rgba(84, 134, 60, 0.34) 0%, rgba(12, 24, 10, 0.84) 100%),
+        repeating-linear-gradient(78deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(-14deg, rgba(10, 22, 8, 0.14) 0px, rgba(10, 22, 8, 0.14) 2px, transparent 2px, transparent 5px),
+        repeating-linear-gradient(168deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 46px, rgba(0,0,0,0.055) 46px, rgba(0,0,0,0.055) 92px),
+        linear-gradient(180deg, #375c29 0%, #27441e 52%, #182b12 100%);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      padding: env(safe-area-inset-top) 10px calc(env(safe-area-inset-bottom) + 28px);
+      position: relative;
+      overflow-x: hidden;
+    }
+    .pitch-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .pitch-bg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
+    .top-panel {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background-color: #213d19;
+      background-image:
+        radial-gradient(ellipse at 50% 35%, rgba(92, 152, 66, 0.28) 0%, rgba(10, 24, 11, 0.72) 100%),
+        repeating-linear-gradient(76deg, rgba(255,255,255,0.045) 0px, rgba(255,255,255,0.045) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(-16deg, rgba(8, 20, 7, 0.22) 0px, rgba(8, 20, 7, 0.22) 2px, transparent 2px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 56px, rgba(0,0,0,0.09) 56px, rgba(0,0,0,0.09) 112px),
+        linear-gradient(160deg, rgba(44, 82, 34, 0.86) 0%, rgba(26, 52, 20, 0.88) 55%, rgba(14, 30, 12, 0.9) 100%);
+      backdrop-filter: blur(6px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0,0,0,0.45);
+      overflow: hidden;
+    }
+    header {
+      position: static;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px; padding: 16px 18px 14px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.16);
+      background: rgba(9, 20, 12, 0.6);
+    }
+    header {
+      position: static;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px; padding: 16px 18px 14px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.16);
+      background: transparent;
+    }
+    .brand {
+      grid-column: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 6px;
+    }
+    .vintage-jersey-title {
+      margin: 0;
+      font-size: clamp(1.95rem, 4.8vw, 3.2rem);
+      font-family: 'Graduate', 'Chakra Petch', system-ui, sans-serif;
+      font-weight: 700;
+      font-style: normal;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.08;
+      color: var(--navy);
+      -webkit-text-stroke: 1.1px #ffffff;
+      paint-order: stroke fill;
+      text-shadow:
+        0 0 1px #ffffff,
+        -1.3px -1.3px 0 var(--gold),
+         1.3px -1.3px 0 var(--gold),
+        -1.3px  1.3px 0 var(--gold),
+         1.3px  1.3px 0 var(--gold),
+         0px   -1.5px 0 var(--gold),
+         0px    1.5px 0 var(--gold),
+        -1.5px  0px   0 var(--gold),
+         1.5px  0px   0 var(--gold),
+         0 4px 10px rgba(0, 0, 0, 0.72);
+    }
+    .sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .controls-top {
+      grid-column: 3;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end;
+    }
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--card);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(148,163,184,0.24);
+    }
+    @media (max-width: 820px) {
+      header {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .brand {
+        grid-column: 1;
+        justify-content: center;
+      }
+      .controls-left, .controls-top {
+        grid-column: 1;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        overflow-x: auto;
+      }
+      .controls-left {
+        display: contents;
+      }
+      .controls-left .seg {
+        order: 2;
+        flex-direction: row;
+        flex: 0 0 auto;
+        width: 100%;
+        justify-content: center;
+      }
+      .controls-top {
+        order: 3;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        overflow-x: auto;
+      }
+      .bottom-actions {
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 10px;
+      }
+      .bottom-actions .btn {
+        flex: 1 1 0;
+        padding: 9px 10px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+      .controls-top .btn {
+        padding: 8px 9px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+      }
+      .brand {
+        order: 1;
+        width: 100%;
+      }
+      .controls-left {
+        order: 2;
+        width: 100%;
+        justify-content: center;
+      }
+      .controls-left .seg button {
+        padding: 8px 9px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+        flex: 1 1 0;
+      }
+    }
+    .controls-left {
+      grid-column: 1;
+      display: flex; align-items: center; justify-content: flex-start;
+    }
+    .seg { display: inline-flex; flex-direction: column; border: 1px solid rgba(148,163,184,0.28); border-radius: 12px; overflow: hidden; background: rgba(5,9,20,0.7); }
+    .seg button, button {
+      border: 0; cursor: pointer; font-weight: 700; color: var(--text);
+      background: transparent; padding: 9px 12px; font-size: 0.84rem; transition: 0.15s ease;
+    }
+    .seg button.active { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #091021; }
+    .btn {
+      border-radius: 12px; border: 1px solid rgba(148,163,184,0.3);
+      background: rgba(20, 34, 68, 0.9);
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-gold {
+      background: linear-gradient(135deg, #fde047, #eab308);
+      color: #091021; border-color: transparent;
+      box-shadow: 0 6px 20px rgba(234,179,8,0.35);
+    }
+    .btn-flo { background: rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.6); color: #6ee7b7; }
+    .btn-hugo { background: rgba(56,189,248,0.2); border-color: rgba(56,189,248,0.6); color: #7dd3fc; }
+    .btn-danger { background: rgba(244,63,94,0.16); border-color: rgba(244,63,94,0.5); color: #fda4af; }
+
+    .draft-stage {
+      padding: 14px 16px 16px;
+    }
+    .turn-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .turn-pill {
+      grid-column: 2;
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 68px; border-radius: 0;
+      font-family: 'Graduate', 'Chakra Petch', system-ui, sans-serif;
+      font-weight: 700; font-style: normal; text-transform: uppercase;
+      font-size: clamp(2.1rem, 4.8vw, 3.35rem); line-height: 0.82; letter-spacing: 0.07em;
+      border: 0; text-align: center;
+      -webkit-text-stroke: 2.2px #07131f;
+      paint-order: stroke fill;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0.14) 68%, rgba(255, 255, 255, 0) 100%);
+    }
+    #progressText {
+      grid-column: 3;
+      justify-self: end;
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .turn-bar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .turn-pill, #progressText {
+        grid-column: 1;
+        justify-self: center;
+        text-align: center;
+      }
+    }
+    .pot-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px; margin-bottom: 12px;
+    }
+    .pot-btn {
+      padding: 9px 10px; border-radius: 12px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      border: 1px solid rgba(148,163,184,0.28); background: rgba(9, 20, 12, 0.78);
+    }
+    .pot-btn.selected { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    .pot-btn.roulette {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(250,204,21,0.28), rgba(20,34,68,0.95));
+      box-shadow: 0 0 18px rgba(250,204,21,0.55);
+      transform: translateY(-2px) scale(1.03);
+    }
+    .pot-btn.locked-group {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(250,204,21,0.34), rgba(19,32,67,0.98));
+      box-shadow: 0 0 24px rgba(250,204,21,0.75);
+    }
+    .pot-btn .lbl { font-size: 0.86rem; font-weight: 800; color: var(--gold); }
+    .pot-btn .rng { font-size: 0.72rem; font-weight: 700; color: #e2e8f0; }
+    .pot-btn .cnt { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    .reveal {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 14px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(8, 18, 11, 0.86), rgba(19, 39, 22, 0.84));
+      border: 1px solid rgba(250,204,21,0.35);
+    }
+    .reveal.flash { box-shadow: 0 0 28px rgba(250,204,21,0.55); }
+    .reveal-info { flex: 1 1 200px; min-width: 0; }
+    .club-name { font-size: 1.35rem; font-weight: 900; }
+    .club-meta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .stats {
+      display: flex; gap: 6px; flex-wrap: nowrap;
+      align-items: center; justify-content: center;
+      flex: 0 1 auto;
+    }
+    .chip {
+      padding: 5px 9px; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 800; letter-spacing: 0.02em;
+      white-space: nowrap;
+      background: rgba(250,204,21,0.12);
+      border: 1px solid rgba(250,204,21,0.32);
+      color: var(--text);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.24);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .lists {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .player-card {
+      border-radius: 16px; padding: 10px; background: rgba(12, 24, 14, 0.56);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(148,163,184,0.24); min-width: 0;
+    }
+    .player-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 4px; margin-bottom: 8px;
+    }
+    .player-name {
+      background: rgba(5,9,20,0.7); border: 1px solid rgba(148,163,184,0.3);
+      border-radius: 8px; color: var(--text); font-size: 0.92rem; font-weight: 800;
+      padding: 4px 7px; width: 100%; max-width: 120px;
+    }
+    .skips { font-size: 0.72rem; color: var(--gold); font-weight: 700; }
+    .count-badge { font-size: 0.72rem; color: var(--muted); width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.74rem; table-layout: fixed; }
+    th, td {
+      padding: 5px 3px; border-bottom: 1px solid rgba(148,163,184,0.14);
+      text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    th { color: var(--muted); font-size: 0.66rem; text-transform: uppercase; }
+    th.col-pot, td.col-pot { width: 28px; }
+    th.col-cal, td.col-cal { width: 32px; text-align: right; font-variant-numeric: tabular-nums; }
+
+    tr.slot-empty td { color: var(--muted); font-style: italic; opacity: 0.72; }
+    tr.slot-empty td.col-pot { font-style: normal; color: rgba(250,204,21,0.75); font-weight: 700; }
+    tr.list-group-head td {
+      background: rgba(250, 204, 21, 0.12);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 6px;
+      border-top: 1px solid rgba(250, 204, 21, 0.25);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.25);
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+      background: #0f172a; color: var(--gold); border: 1px solid var(--gold);
+      padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 17, 0.82); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 960px; max-height: 88dvh;
+      display: flex; flex-direction: column;
+      border-radius: 20px; border: 1px solid var(--border);
+      background: linear-gradient(180deg, #101b38 0%, #070d1d 100%);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65); overflow: hidden;
+    }
+    .modal-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 14px 16px; border-bottom: 1px solid rgba(148,163,184,0.18);
+    }
+    .modal-title { font-size: 1.05rem; font-weight: 900; color: var(--gold); }
+    .modal-tools {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
+      border-bottom: 1px solid rgba(148,163,184,0.14); background: rgba(5,9,20,0.45);
+    }
+    .search-input {
+      flex: 1 1 200px; min-width: 160px;
+      padding: 8px 12px; border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.3); background: rgba(5,9,20,0.85);
+      color: var(--text); font-size: 0.86rem;
+    }
+    .pager {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 16px; border-top: 1px solid rgba(148,163,184,0.16);
+      background: rgba(5,9,20,0.7);
+    }
+    .pager-btns { display: flex; align-items: center; gap: 6px; }
+    .modal-body {
+      padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(250, 204, 21, 0.72) rgba(15, 25, 53, 0.65);
+    }
+    .modal-body::-webkit-scrollbar { width: 8px; }
+    .modal-body::-webkit-scrollbar-track { background: rgba(15, 25, 53, 0.65); border-radius: 999px; }
+    .modal-body::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--gold), var(--gold-2));
+      border-radius: 999px; border: 1px solid rgba(5, 9, 20, 0.55);
+    }
+    .group-section {
+      border: 1px solid rgba(148,163,184,0.18); border-radius: 14px;
+      background: rgba(8,15,34,0.72); overflow: hidden;
+      display: flex; flex-direction: column; max-height: 290px;
+    }
+    .group-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; background: rgba(250,204,21,0.08);
+      border-bottom: 1px solid rgba(148,163,184,0.14);
+      font-weight: 800; font-size: 0.9rem; color: var(--gold);
+      flex-shrink: 0;
+    }
+    .group-scroll {
+      overflow-y: auto; flex: 1 1 auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(250, 204, 21, 0.72) rgba(15, 25, 53, 0.65);
+    }
+    .group-scroll::-webkit-scrollbar { width: 7px; }
+    .group-scroll::-webkit-scrollbar-track { background: rgba(15, 25, 53, 0.65); border-radius: 999px; }
+    .group-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--gold), var(--gold-2));
+      border-radius: 999px; border: 1px solid rgba(5, 9, 20, 0.55);
+    }
+    .used-tag {
+      display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px;
+      font-size: 0.68rem; font-weight: 800; background: rgba(244,63,94,0.2); color: #fda4af;
+    }
+    tr.is-used td { opacity: 0.55; }
+    .modal table { table-layout: auto; }
+    .modal th.db-col-grp, .modal td.db-col-grp { width: 28px; padding-left: 4px; padding-right: 2px; }
+    .modal th.db-col-stat, .modal td.db-col-stat { width: 28px; text-align: right; padding-left: 1px; padding-right: 2px; font-variant-numeric: tabular-nums; }
+    .modal th.db-col-league, .modal td.db-col-league { display: none; }
+    .modal td.db-col-team { white-space: normal; word-break: break-word; line-height: 1.25; }
+
+    @media (min-width: 640px) {
+      body { padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 28px); }
+      .lists { gap: 14px; }
+      .player-card { padding: 14px; border-radius: 18px; }
+      .player-name { font-size: 1rem; max-width: 150px; padding: 6px 10px; }
+      .skips, .count-badge { font-size: 0.82rem; width: auto; }
+      table { font-size: 0.82rem; }
+      th { font-size: 0.74rem; }
+      th, td { padding: 6px 6px; }
+      th.col-pot, td.col-pot { width: 54px; }
+      th.col-cal, td.col-cal { width: 46px; }
+      .modal th.db-col-league, .modal td.db-col-league { display: table-cell; }
+      .modal th.db-col-grp, .modal td.db-col-grp { width: 38px; }
+      .modal th.db-col-stat, .modal td.db-col-stat { width: 44px; padding-left: 4px; padding-right: 4px; }
+      .modal td.db-col-team { white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pitch-bg" aria-hidden="true">
+    <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="grassGrain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="1.35 0.95" numOctaves="4" seed="14" result="fineNoise" />
+          <feColorMatrix in="fineNoise" type="matrix" values="0.16 0 0 0 0.08  0 0.34 0 0 0.18  0 0 0.10 0 0.05  0 0 0 0.52 0" result="grassFine" />
+          <feTurbulence type="turbulence" baseFrequency="0.22 0.16" numOctaves="3" seed="29" result="clumpNoise" />
+          <feColorMatrix in="clumpNoise" type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.14  0 0 0 0 0.04  0 0 0 0.28 0" result="grassClumps" />
+          <feBlend in="grassFine" in2="grassClumps" mode="multiply" />
+        </filter>
+        <filter id="paintSpray" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="turbulence" baseFrequency="0.85" numOctaves="3" seed="7" result="spray" />
+          <feDisplacementMap in="SourceGraphic" in2="spray" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+
+      <!-- Textura profunda de césped natural -->
+      <rect width="1200" height="900" filter="url(#grassGrain)" />
+
+      <!-- Inscripción estilo maillot vintage 70s/80s pintada sobre el césped -->
+      <g transform="translate(600 410) rotate(-13) skewX(10)" filter="url(#paintSpray)" opacity="0.48" font-family="'Graduate', serif" font-weight="700" font-size="126" letter-spacing="8" text-anchor="middle">
+        <!-- Contorno exterior amarillo/dorado -->
+        <text x="0" y="0" fill="none" stroke="#facc15" stroke-width="7" stroke-linejoin="round">TOURNOI</text>
+        <text x="0" y="138" fill="none" stroke="#facc15" stroke-width="7" stroke-linejoin="round">DES COUSINS</text>
+        <!-- Borde intermedio blanco -->
+        <text x="0" y="0" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">TOURNOI</text>
+        <text x="0" y="138" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">DES COUSINS</text>
+        <!-- Relleno azul marino -->
+        <text x="0" y="0" fill="#0c2340">TOURNOI</text>
+        <text x="0" y="138" fill="#0c2340">DES COUSINS</text>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="top-panel">
+      <header>
+        <div class="controls-left">
+          <div class="seg" role="group" aria-label="Formato de torneo">
+            <button id="btn32" class="active" onclick="setFormat(32)">32 equipos</button>
+            <button id="btn64" onclick="setFormat(64)">64 equipos</button>
+          </div>
+        </div>
+        <div class="brand">
+          <svg id="mainTrophyIcon" width="76" height="88" viewBox="0 0 180 206" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Trofeo Torneo de Primos" style="flex-shrink:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.62));overflow:visible;">
+            <defs>
+              <linearGradient id="trophyGold" x1="42" y1="22" x2="138" y2="184" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="32%" stop-color="#facc15"/>
+                <stop offset="72%" stop-color="#d97706"/>
+                <stop offset="100%" stop-color="#92400e"/>
+              </linearGradient>
+              <linearGradient id="trophyGoldLight" x1="56" y1="36" x2="120" y2="155" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="50%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#eab308"/>
+              </linearGradient>
+              <linearGradient id="trophyGoldShade" x1="48" y1="54" x2="126" y2="164" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#eab308"/>
+                <stop offset="60%" stop-color="#b45309"/>
+                <stop offset="100%" stop-color="#78350f"/>
+              </linearGradient>
+              <linearGradient id="malachiteGreen" x1="56" y1="162" x2="124" y2="192" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="50%" stop-color="#047857"/>
+                <stop offset="100%" stop-color="#064e3b"/>
+              </linearGradient>
+              <clipPath id="globeClip">
+                <path d="M58 50 H122 C125 60 124 74 116 84 C108 93 99 96 90 96 C81 96 72 93 64 84 C56 74 55 60 58 50 Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- Asa izquierda larga y estilizada (oro puro sin fondo) -->
+            <path d="M58 57 C47 54 48 44 53 38 C59 31 54 20 43 20 C26 20 26 50 37 82 C46 108 59 131 73 149" stroke="#78350f" stroke-width="9.5" stroke-linecap="round"/>
+            <path d="M58 57 C47 54 48 44 53 38 C59 31 54 20 43 20 C26 20 26 50 37 82 C46 108 59 131 73 149" stroke="url(#trophyGold)" stroke-width="6.8" stroke-linecap="round"/>
+            <path d="M56 55 C48 52 50 43 54 38 C59 32 55 22 44 22 C29 22 29 50 40 80 C48 104 60 126 73 144" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+
+            <!-- Asa derecha larga y estilizada (oro puro sin fondo) -->
+            <path d="M122 57 C133 54 132 44 127 38 C121 31 126 20 137 20 C154 20 154 50 143 82 C134 108 121 131 107 149" stroke="#78350f" stroke-width="9.5" stroke-linecap="round"/>
+            <path d="M122 57 C133 54 132 44 127 38 C121 31 126 20 137 20 C154 20 154 50 143 82 C134 108 121 131 107 149" stroke="url(#trophyGold)" stroke-width="6.8" stroke-linecap="round"/>
+            <path d="M124 55 C132 52 130 43 126 38 C121 32 125 22 136 22 C151 22 151 50 140 80 C132 104 120 126 107 144" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+
+            <!-- Globo terráqueo superior -->
+            <path d="M58 50 H122 C125 60 124 74 116 84 C108 93 99 96 90 96 C81 96 72 93 64 84 C56 74 55 60 58 50 Z" fill="url(#trophyGoldLight)" stroke="#78350f" stroke-width="1.8"/>
+
+            <!-- Continentes y líneas de balón dentro del globo -->
+            <g clip-path="url(#globeClip)">
+              <!-- Líneas geométricas sutiles estilo balón -->
+              <g stroke="#b45309" stroke-width="0.9" opacity="0.45">
+                <polygon points="84,56 94,52 98,62 90,68 82,64" fill="none"/>
+                <line x1="84" y1="56" x2="74" y2="50"/>
+                <line x1="94" y1="52" x2="102" y2="48"/>
+                <line x1="98" y1="62" x2="110" y2="62"/>
+                <line x1="82" y1="64" x2="70" y2="68"/>
+              </g>
+              <!-- Continentes grabados -->
+              <path d="M57 52 C66 51 74 55 75 61 C76 66 70 69 65 68 C60 67 57 61 57 52 Z" fill="url(#trophyGoldShade)" opacity="0.55" stroke="#92400e" stroke-width="0.8"/>
+              <path d="M62 72 C69 72 75 77 74 85 C73 91 67 94 63 90 C60 85 59 77 62 72 Z" fill="url(#trophyGoldShade)" opacity="0.5" stroke="#92400e" stroke-width="0.8"/>
+              <path d="M101 51 C109 50 119 53 121 59 C118 63 109 63 103 60 Z" fill="url(#trophyGoldShade)" opacity="0.55" stroke="#92400e" stroke-width="0.8"/>
+              <path d="M98 66 C106 64 116 69 115 79 C114 88 106 93 101 89 C97 84 95 72 98 66 Z" fill="url(#trophyGoldShade)" opacity="0.55" stroke="#92400e" stroke-width="0.8"/>
+            </g>
+
+            <!-- Borde superior curvo del cáliz -->
+            <path d="M56 48 C68 44 112 44 124 48 L122 53 C110 49 70 49 58 53 Z" fill="url(#trophyGold)" stroke="#78350f" stroke-width="1.6"/>
+
+            <!-- Cuerpo cónico inferior y pliegues fluidos -->
+            <path d="M57 72 C59 95 67 122 72 161 H108 C113 122 121 95 123 72 C119 82 110 92 98 94 C86 96 66 88 57 72 Z" fill="url(#trophyGold)" stroke="#78350f" stroke-width="1.8"/>
+            <!-- Sombras de pliegues izquierdos -->
+            <path d="M59 76 C65 92 76 96 87 95 L83 160 H74 C70 132 63 104 59 76 Z" fill="url(#trophyGoldShade)" opacity="0.62"/>
+            <path d="M64 89 C70 106 75 128 77 160 H81 C80 130 76 108 69 92 Z" fill="#fef08a" opacity="0.45"/>
+
+            <!-- Figura estilizada alzando ambos brazos hacia el globo -->
+            <path d="M81 71 C83 71 85 74 87 82 C90 89 96 90 101 88 C106 86 112 79 117 71 C119 69 122 70 121 74 C118 84 111 94 106 101 C103 114 102 135 103 160 H86 C88 136 89 116 88 103 C84 95 80 85 79 74 C79 71 80 71 81 71 Z" fill="url(#trophyGoldLight)" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round"/>
+            <!-- Cabeza estilizada -->
+            <ellipse cx="95.5" cy="82" rx="4.6" ry="5.6" fill="url(#trophyGoldLight)" stroke="#92400e" stroke-width="1.3"/>
+
+            <!-- Base cónica con dos franjas lisas verde esmeralda y banda dorada central -->
+            <path d="M70 161 H110 L113 169 H67 Z" fill="url(#malachiteGreen)" stroke="#78350f" stroke-width="1.6"/>
+            <path d="M67 169 H113 L116 178 H64 Z" fill="url(#trophyGoldLight)" stroke="#78350f" stroke-width="1.6"/>
+            <path d="M64 178 H116 L119 186 H61 Z" fill="url(#malachiteGreen)" stroke="#78350f" stroke-width="1.6"/>
+            <path d="M60 186 H120 L121 190 C105 193 75 193 59 190 Z" fill="url(#trophyGold)" stroke="#78350f" stroke-width="1.6"/>
+          </svg>
+          <div>
+            <h1 id="headerTitle" class="vintage-jersey-title">TORNEO DE PRIMOS</h1>
+          </div>
+        </div>
+      </header>
+
+      <section class="draft-stage">
+        <div class="turn-bar">
+          <div id="turnPill" class="turn-pill">Turno: Flo</div>
+          <div id="progressText" class="sub">0 / 32 seleccionados · 499 disponibles</div>
+        </div>
+
+        <div id="potGrid" class="pot-grid"></div>
+
+        <div id="revealBox" class="reveal">
+          <div class="reveal-info">
+            <div id="clubName" class="club-name">Listo para sortear</div>
+            <div id="clubMeta" class="club-meta">Elige un bloque o pulsa Sortear (2 s con desaceleración)</div>
+          </div>
+          <div id="clubStats" class="stats"></div>
+          <div class="actions">
+            <button id="btnDraw" class="btn btn-gold" onclick="startDraw()">Sortear</button>
+            <button id="btnConfirm" class="btn btn-flo" onclick="confirmPick()" disabled>Confirmar</button>
+            <button id="btnSkip" class="btn" onclick="skipPick()" disabled>Skip</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="lists">
+      <div class="player-card">
+        <div class="player-head">
+          <input id="name0" class="player-name" value="Flo" onchange="updateNames()" aria-label="Jugador 1" />
+          <span id="skips0" class="skips">Skips: 7/7</span>
+          <span id="count0" class="count-badge">0/16</span>
+        </div>
+        <table>
+          <thead><tr><th class="col-pot">Grp</th><th>Equipo</th><th class="col-cal">CAL</th></tr></thead>
+          <tbody id="list0"></tbody>
+        </table>
+      </div>
+
+      <div class="player-card">
+        <div class="player-head">
+          <input id="name1" class="player-name" value="Hugo" onchange="updateNames()" aria-label="Jugador 2" />
+          <span id="skips1" class="skips">Skips: 7/7</span>
+          <span id="count1" class="count-badge">0/16</span>
+        </div>
+        <table>
+          <thead><tr><th class="col-pot">Grp</th><th>Equipo</th><th class="col-cal">CAL</th></tr></thead>
+          <tbody id="list1"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="bottom-actions" role="region" aria-label="Acciones generales">
+      <button id="btnCopy" class="btn btn-flo" onclick="copyBoth()">Copiar lista</button>
+      <button id="btnReset" class="btn btn-danger" onclick="resetDraft()">Reiniciar</button>
+      <button id="btnLang" class="btn" onclick="toggleLang()" aria-label="Cambiar idioma">FR</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Modal Base de Datos por Grupos -->
+  <div id="dbModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dbModalTitle" onclick="handleBackdropClick(event)">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div id="dbModalTitle" class="modal-title">Base de datos por grupos (A–P)</div>
+          <div id="dbModalSub" class="sub">499 clubes masculinos · Marca los ya elegidos en el draft</div>
+        </div>
+        <button class="btn btn-danger" onclick="closeDbModal()">Cerrar</button>
+      </div>
+      <div class="modal-tools">
+        <input id="dbSearch" class="search-input" type="search" placeholder="Buscar equipo o liga..." oninput="renderDbModal()" />
+      </div>
+      <div id="dbBody" class="modal-body"></div>
+      <div class="pager">
+        <div id="dbPageInfo" class="sub">Página 1 de 1</div>
+        <div class="pager-btns">
+          <button id="dbPrevPage" class="btn" onclick="changeDbPage(-1)">Anterior</button>
+          <button id="dbNextPage" class="btn" onclick="changeDbPage(1)">Siguiente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Base de 499 clubes masculinos
+    const TEAMS = [["A","Real Madrid","Spain Primera División",85,90,84,82,37],["A","FC Barcelona","Spain Primera División",85,87,85,83,30],["A","Paris Saint-Germain","France Ligue 1",85,85,86,86,28],["A","Bayern München","Germany 1. Bundesliga",84,90,85,83,33],["A","Liverpool","England Premier League",84,87,84,83,30],["A","Manchester City","England Premier League",84,87,84,82,27],["A","Arsenal","England Premier League",84,86,85,84,23],["A","Inter","Italy Serie A",83,86,83,83,30],["B","Atlético de Madrid","Spain Primera División",82,84,82,81,35],["B","Chelsea","England Premier League",81,82,84,79,30],["B","Milano FC","Italy Serie A",81,82,82,78,26],["B","Aston Villa","England Premier League",81,82,81,80,27],["B","Borussia Dortmund","Germany 1. Bundesliga",81,82,80,81,30],["B","Newcastle United","England Premier League",81,79,84,80,28],["B","Napoli","Italy Serie A",81,78,81,80,26],["B","Manchester United","England Premier League",80,82,82,79,30],["B","Juventus","Italy Serie A",80,81,80,81,27],["B","Roma","Italy Serie A",80,80,80,80,28],["B","Athletic Club de Bilbao","Spain Primera División",80,79,81,79,32],["B","Tottenham Hotspur","England Premier League",80,79,80,80,31],["B","Galatasaray","Turkey Süper Lig",79,81,80,78,28],["B","Bayer 04 Leverkusen","Germany 1. Bundesliga",79,80,80,78,32],["B","Real Betis Balompié","Spain Primera División",79,80,80,77,31],["B","Villarreal CF","Spain Primera División",79,80,80,77,31],["B","Olympique de Marseille","France Ligue 1",79,80,79,79,30],["B","Nottingham Forest","England Premier League",79,79,78,80,29],["B","Crystal Palace","England Premier League",79,79,78,79,28],["B","Sporting CP","Portugal Primeira Liga",79,78,80,78,33],["B","RB Leipzig","Germany 1. Bundesliga",79,78,78,79,30],["B","Atalanta","Italy Serie A",79,77,78,78,26],["B","Real Sociedad","Spain Primera División",78,83,78,76,25],["B","Brentford","England Premier League",78,81,78,77,26],["B","Brighton & Hove Albion","England Premier League",78,80,79,78,28],["B","Benfica","Portugal Primeira Liga",78,80,78,77,36],["B","AFC Bournemouth","England Premier League",78,79,78,77,28],["B","Al Hilal","Saudi Pro League",78,78,79,75,34],["B","Fulham","England Premier League",78,78,78,78,24],["B","AS Monaco","France Ligue 1",78,78,77,77,31],["B","Lazio","Italy Serie A",78,77,77,78,31],["B","Everton","England Premier League",78,76,78,77,25],["B","Fenerbahçe","Turkey Süper Lig",78,72,79,77,25],["B","FC Porto","Portugal Primeira Liga",78,72,78,79,32],["C","Eintracht Frankfurt","Germany 1. Bundesliga",77,82,77,79,32],["C","Rayo Vallecano","Spain Primera División",77,81,77,77,31],["C","VfB Stuttgart","Germany 1. Bundesliga",77,80,78,76,33],["C","CA Osasuna","Spain Primera División",77,78,77,77,26],["C","PSV","Holland Eredivisie",77,77,78,76,31],["C","RC Lens","France Ligue 1",77,77,78,76,29],["C","TSG 1899 Hoffenheim","Germany 1. Bundesliga",77,77,78,75,31],["C","LOSC Lille","France Ligue 1",77,77,77,76,29],["C","Como","Italy Serie A",77,77,77,75,27],["C","Sunderland","England Premier League",77,76,78,78,28],["C","West Ham United","England Premier League",77,76,78,77,25],["C","Olympique Lyonnais","France Ligue 1",77,76,77,77,30],["C","Girona FC","Spain Primera División",77,76,77,76,30],["C","Al Nassr","Saudi Pro League",76,85,77,74,31],["C","RC Celta de Vigo","Spain Primera División",76,79,75,77,31],["C","Olympiacos","Rest of World",76,78,76,75,27],["C","Stade Rennais","France Ligue 1",76,78,76,74,25],["C","Bologna","Italy Serie A",76,77,77,74,26],["C","Flamengo","CONMEBOL Libertadores",76,77,76,75,20],["C","Fiorentina","Italy Serie A",76,77,75,75,29],["C","Leeds United","England Premier League",76,76,77,76,26],["C","VfL Wolfsburg","Germany 1. Bundesliga",76,76,76,74,36],["C","Valencia CF","Spain Primera División",76,76,75,74,31],["C","Getafe CF","Spain Primera División",76,75,77,75,33],["C","RCD Mallorca","Spain Primera División",76,75,76,77,30],["C","Palmeiras","CONMEBOL Libertadores",75,78,76,74,20],["C","Torino","Italy Serie A",75,78,73,74,30],["C","Atlético Mineiro","CONMEBOL Sudamericana",75,77,75,76,20],["C","Borussia M'gladbach","Germany 1. Bundesliga",75,77,75,75,30],["C","AEK","Rest of World",75,77,75,74,30],["C","Ajax","Holland Eredivisie",75,77,73,74,38],["C","Feyenoord","Holland Eredivisie",75,76,76,74,38],["C","Sporting de Braga","Portugal Primeira Liga",75,76,76,73,34],["D","Paris FC","France Ligue 1",75,75,76,73,32],["D","RC Strasbourg","France Ligue 1",75,75,75,75,30],["D","Sevilla FC","Spain Primera División",75,75,75,75,31],["D","Slavia Praha","Rest of World",75,75,75,74,30],["D","Burnley","England Premier League",75,75,74,75,30],["D","Boca Juniors","Argentina Primera División",75,75,74,73,33],["D","OGC Nice","France Ligue 1",75,74,76,74,31],["D","SC Freiburg","Germany 1. Bundesliga",75,74,75,76,27],["D","Wolverhampton Wanderers","England Premier League",75,74,75,74,23],["D","1. FSV Mainz 05","Germany 1. Bundesliga",75,73,78,75,32],["D","Werder Bremen","Germany 1. Bundesliga",75,73,76,74,31],["D","Celtic","Scotland Premiership",75,73,75,73,33],["D","RCD Espanyol","Spain Primera División",75,73,74,76,25],["D","Botafogo","CONMEBOL Sudamericana",75,71,75,75,20],["D","Racing Club de Avellaneda","Argentina Primera División",74,78,72,73,30],["D","Sassuolo","Italy Serie A",74,77,75,73,31],["D","Al Ahli","Saudi Pro League",74,77,74,73,29],["D","Deportivo Alavés","Spain Primera División",74,77,73,74,27],["D","PAOK","Rest of World",74,76,76,73,31],["D","Al Ittihad","Saudi Pro League",74,76,76,72,33],["D","Al Qadsiah","Saudi Pro League",74,76,76,71,29],["D","FC Augsburg","Germany 1. Bundesliga",74,75,74,75,30],["D","Stade Brestois 29","France Ligue 1",74,75,74,74,24],["D","1. FC Köln","Germany 1. Bundesliga",74,75,74,71,33],["D","1. FC Union Berlin","Germany 1. Bundesliga",74,74,74,76,27],["D","River Plate","Argentina Primera División",74,74,74,74,38],["D","Elche CF","Spain Primera División",74,74,73,74,29],["D","Levante UD","Spain Primera División",74,74,73,74,29],["D","Santos","CONMEBOL Sudamericana",74,74,72,75,20],["D","Beşiktaş","Turkey Süper Lig",74,73,75,74,27],["D","Union Saint-Gilloise","Belgium Pro League",74,73,74,75,28],["D","Rangers","Scotland Premiership",74,73,73,73,25],["D","Club Brugge","Belgium Pro League",74,72,76,74,30],["E","Hamburger SV","Germany 1. Bundesliga",74,72,73,74,32],["E","RB Bragantino","CONMEBOL Sudamericana",74,71,75,75,20],["E","Internacional","CONMEBOL Libertadores",74,71,73,75,0],["E","Trabzonspor","Turkey Süper Lig",73,77,72,73,27],["E","Estudiantes de La Plata","Argentina Primera División",73,76,73,73,28],["E","AZ","Holland Eredivisie",73,75,73,71,37],["E","Corinthians","CONMEBOL Libertadores",73,75,72,74,20],["E","Sparta Praha","Rest of World",73,74,73,72,27],["E","Real Oviedo","Spain Primera División",73,74,72,73,34],["E","Cremonese","Italy Serie A",73,74,71,72,28],["E","Panathinaikos","Rest of World",73,73,73,73,34],["E","Toulouse FC","France Ligue 1",73,73,73,73,31],["E","Udinese","Italy Serie A",73,73,73,73,26],["E","Coventry City","England Championship",73,73,73,72,26],["E","Genoa","Italy Serie A",73,73,72,73,32],["E","São Paulo","CONMEBOL Sudamericana",73,73,72,73,20],["E","Vélez Sarsfield","Argentina Primera División",73,73,71,73,24],["E","Rosario Central","Argentina Primera División",73,72,74,70,32],["E","FC Lorient","France Ligue 1",73,72,73,72,27],["E","Parma","Italy Serie A",73,72,73,71,29],["E","Cagliari","Italy Serie A",73,72,72,73,29],["E","Genk","Belgium Pro League",73,71,73,74,26],["E","Hellas Verona","Italy Serie A",73,70,73,71,30],["E","Ipswich Town","England Championship",73,69,73,74,26],["E","Inter Miami","USA Major League Soccer",72,80,72,69,26],["E","Atlético Nacional","Rest of World",72,77,70,71,30],["E","Cruzeiro","CONMEBOL Libertadores",72,75,71,73,20],["E","Bahia","Rest of World",72,74,72,72,20],["E","Fluminense","CONMEBOL Libertadores",72,74,72,72,20],["E","Southampton","England Championship",72,74,72,72,31],["E","Anderlecht","Belgium Pro League",72,74,71,71,31],["E","Palermo","Italy Serie B",72,73,72,72,25],["E","Peñarol","CONMEBOL Libertadores",72,73,72,70,30],["F","Monza","Italy Serie B",72,72,73,68,28],["F","Birmingham City","England Championship",72,72,72,73,25],["F","1. FC Heidenheim","Germany 1. Bundesliga",72,72,72,72,30],["F","UD Almería","Spain Segunda División",72,72,72,72,29],["F","FC Midtjylland","Denmark Superliga",72,72,71,72,29],["F","Grêmio","CONMEBOL Sudamericana",72,72,71,72,20],["F","UD Las Palmas","Spain Segunda División",72,72,71,72,33],["F","Dinamo Zagreb","Rest of World",72,71,74,71,30],["F","Shakhtar Donetsk","Rest of World",72,71,73,73,29],["F","Argentinos Juniors","Argentina Primera División",72,71,73,71,33],["F","Angers SCO","France Ligue 1",72,71,73,70,25],["F","FC Nantes","France Ligue 1",72,71,72,72,29],["F","FC St. Pauli","Germany 1. Bundesliga",72,71,72,72,31],["F","Le Havre AC","France Ligue 1",72,71,72,72,29],["F","Viktoria Plzeň","Rest of World",72,71,72,72,26],["F","Lanús","Argentina Primera División",72,71,72,70,28],["F","FC Utrecht","Holland Eredivisie",72,71,71,71,36],["F","N.E.C. Nijmegen","Holland Eredivisie",72,71,71,71,32],["F","AJ Auxerre","France Ligue 1",72,70,73,71,30],["F","Middlesbrough","England Championship",72,70,72,72,31],["F","Pisa","Italy Serie A",72,70,72,71,30],["F","Dynamo Kyiv","Rest of World",72,69,73,71,26],["F","Los Angeles FC","USA Major League Soccer",71,77,71,70,30],["F","FC Schalke 04","Germany 2. Bundesliga",71,75,70,70,38],["F","Hull City","England Championship",71,74,71,71,30],["F","Belgrano de Córdoba","Argentina Primera División",71,73,73,71,27],["F","Vancouver Whitecaps","USA Major League Soccer",71,73,73,67,29],["F","FK Bodø/Glimt","Norway Eliteserien",71,73,72,70,25],["F","FC København","Denmark Superliga",71,73,71,71,29],["F","Nacional","CONMEBOL Libertadores",71,73,69,72,31],["F","Heart of Midlothian","Scotland Premiership",71,72,72,70,31],["F","Swansea City","England Championship",71,72,70,72,28],["F","Sheffield United","England Championship",71,71,72,71,30],["G","FC Metz","France Ligue 1",71,71,72,70,27],["G","BSC Young Boys","Switzerland Super League",71,71,72,69,28],["G","Venezia","Italy Serie B",71,71,72,69,29],["G","Fortaleza","CONMEBOL Libertadores",71,71,71,71,0],["G","Bristol City","England Championship",71,71,71,70,27],["G","Lecce","Italy Serie A",71,71,71,70,29],["G","Independiente","Argentina Primera División",71,71,70,72,26],["G","FC Twente","Holland Eredivisie",71,71,70,70,30],["G","RC Deportivo","Spain Segunda División",71,70,72,71,28],["G","İstanbul Başakşehir FK","Turkey Süper Lig",71,70,72,71,29],["G","Samsunspor","Turkey Süper Lig",71,70,71,70,30],["G","Ferencvárosi TC","Rest of World",71,70,71,68,34],["G","Millwall","England Championship",71,69,72,72,31],["G","Famalicão","Portugal Primeira Liga",71,69,71,71,32],["G","Talleres de Córdoba","Argentina Primera División",71,69,71,69,28],["G","Leicester City","England Championship",71,68,72,70,30],["G","Charlotte FC","USA Major League Soccer",71,68,72,68,29],["G","FC Basel","Switzerland Super League",71,68,71,70,28],["G","Chicago Fire FC","USA Major League Soccer",70,76,69,67,28],["G","Independiente Rivadavia","Argentina Primera División",70,75,70,70,30],["G","AS Saint-Étienne","France Ligue 2",70,75,70,69,30],["G","Real Sporting de Gijón","Spain Segunda División",70,74,71,70,33],["G","Derby County","England Championship",70,74,70,69,26],["G","Lech Poznań","Poland Ekstraklasa",70,74,69,68,29],["G","Houston Dynamo","USA Major League Soccer",70,73,71,69,23],["G","Independiente Santa Fe","CONMEBOL Libertadores",70,73,70,69,29],["G","Sampdoria","Italy Serie B",70,73,70,69,30],["G","Seattle Sounders","USA Major League Soccer",70,73,70,68,28],["G","Junior de Barranquilla","CONMEBOL Libertadores",70,72,70,69,28],["G","SV Darmstadt 98","Germany 2. Bundesliga",70,72,70,69,27],["G","Los Angeles Galaxy","USA Major League Soccer",70,72,70,68,27],["G","Cerro Porteño","CONMEBOL Libertadores",70,72,68,71,35],["G","Estoril","Portugal Primeira Liga",70,71,71,69,28],["H","NEOM SC","Saudi Pro League",70,71,71,68,34],["H","Racing de Santander","Spain Segunda División",70,71,71,68,30],["H","AGF","Denmark Superliga",70,71,70,71,25],["H","América de Cali","CONMEBOL Sudamericana",70,71,70,69,28],["H","FC Lugano","Switzerland Super League",70,71,70,69,31],["H","Hajduk Split","Rest of World",70,71,70,69,26],["H","Hertha BSC","Germany 2. Bundesliga",70,71,70,69,32],["H","Columbus Crew","USA Major League Soccer",70,71,70,68,29],["H","Millonarios","CONMEBOL Sudamericana",70,71,70,68,27],["H","Mirassol","CONMEBOL Libertadores",70,71,69,71,20],["H","Antwerp","Belgium Pro League",70,71,69,70,35],["H","Independiente Medellín","CONMEBOL Libertadores",70,71,69,70,30],["H","Universidad de Chile","CONMEBOL Libertadores",70,71,69,70,0],["H","Platense","Argentina Primera División",70,71,68,69,35],["H","Preston North End","England Championship",70,70,72,69,27],["H","Atlanta United FC","USA Major League Soccer",70,70,72,68,28],["H","Gent","Belgium Pro League",70,70,71,70,28],["H","Wrexham","England Championship",70,70,71,70,28],["H","Hannover 96","Germany 2. Bundesliga",70,70,71,69,32],["H","Universitario de Deportes","CONMEBOL Libertadores",70,70,70,71,26],["H","Norwich City","England Championship",70,70,70,69,38],["H","Olimpia Asunción","CONMEBOL Sudamericana",70,70,70,69,34],["H","West Bromwich Albion","England Championship",70,70,70,69,29],["H","Vasco da Gama","CONMEBOL Sudamericana",70,70,69,70,20],["H","Standard Liège","Belgium Pro League",70,70,69,69,33],["H","Alianza Lima","CONMEBOL Libertadores",70,70,69,68,0],["H","Independiente del Valle","CONMEBOL Libertadores",70,70,68,68,31],["H","San Lorenzo de Almagro","Argentina Primera División",70,70,68,62,35],["H","LDU Quito","CONMEBOL Libertadores",70,69,69,70,27],["H","Defensa y Justicia","Argentina Primera División",70,69,69,69,30],["H","Casa Pia","Portugal Primeira Liga",70,69,68,68,29],["H","Watford","England Championship",70,68,71,69,31],["H","Stoke City","England Championship",70,68,70,70,31],["I","Gil Vicente FC","Portugal Primeira Liga",70,68,69,69,31],["I","Queens Park Rangers","England Championship",70,67,70,70,29],["I","Huracán","Argentina Primera División",70,64,69,70,30],["I","Al Khaleej","Saudi Pro League",69,79,69,66,29],["I","Al Ain FC (UAE)","Rest of World",69,77,70,67,27],["I","Al Shabab","Saudi Pro League",69,77,70,65,37],["I","FC Cincinnati","USA Major League Soccer",69,76,68,68,27],["I","Atlético Tucumán","Argentina Primera División",69,74,68,69,28],["I","Toronto FC","USA Major League Soccer",69,73,70,67,27],["I","Libertad","CONMEBOL Libertadores",69,73,68,69,35],["I","New York City FC","USA Major League Soccer",69,72,70,66,32],["I","Gaziantep FK","Turkey Süper Lig",69,72,68,67,23],["I","Minnesota United FC","USA Major League Soccer",69,71,70,68,28],["I","Raków Częstochowa","Poland Ekstraklasa",69,71,69,69,27],["I","Málaga CF","Spain Segunda División",69,71,69,67,32],["I","Once Caldas","CONMEBOL Sudamericana",69,71,69,67,0],["I","Universidad Católica","CONMEBOL Libertadores",69,71,68,68,31],["I","Kocaelispor","Turkey Süper Lig",69,71,67,70,27],["I","Al Taawoun","Saudi Pro League",69,70,71,64,31],["I","1. FC Kaiserslautern","Germany 2. Bundesliga",69,70,70,69,33],["I","Atlético Bucaramanga","CONMEBOL Libertadores",69,70,69,69,0],["I","Jagiellonia Białystok","Poland Ekstraklasa",69,70,69,69,27],["I","Córdoba CF","Spain Segunda División",69,70,69,68,29],["I","Fortuna Düsseldorf","Germany 2. Bundesliga",69,70,69,68,32],["I","KV Mechelen","Belgium Pro League",69,70,69,68,29],["I","Nashville SC","USA Major League Soccer",69,70,69,68,27],["I","Portsmouth","England Championship",69,70,69,68,36],["I","LASK","Austria Bundesliga",69,70,68,69,25],["I","Santa Clara","Portugal Primeira Liga",69,70,68,69,32],["I","Barcelona SC Guayaquil","CONMEBOL Libertadores",69,70,67,69,30],["I","Vitória de Guimarães","Portugal Primeira Liga",69,70,67,69,30],["I","Charleroi","Belgium Pro League",69,69,70,69,26],["I","CD Castellón","Spain Segunda División",69,69,70,68,27],["J","RB Salzburg","Austria Bundesliga",69,69,70,68,30],["J","New England Revolution","USA Major League Soccer",69,69,70,66,25],["J","VfL Bochum","Germany 2. Bundesliga",69,69,69,70,33],["J","Deportes Tolima","CONMEBOL Libertadores",69,69,69,69,30],["J","Granada CF","Spain Segunda División",69,69,69,69,32],["J","Konyaspor","Turkey Süper Lig",69,69,69,69,35],["J","Sporting Cristal","CONMEBOL Libertadores",69,69,69,69,30],["J","Viking FK","Norway Eliteserien",69,69,69,69,25],["J","Widzew Łódź","Poland Ekstraklasa",69,69,69,69,26],["J","Burgos CF","Spain Segunda División",69,69,69,68,28],["J","Göztepe","Turkey Süper Lig",69,69,69,68,26],["J","Servette FC","Switzerland Super League",69,69,69,68,29],["J","Barracas Central","Argentina Primera División",69,69,69,67,30],["J","Blackburn Rovers","England Championship",69,69,69,67,36],["J","Jeonbuk Hyundai Motors","Korea K League 1",69,69,69,67,38],["J","Kasımpaşa","Turkey Süper Lig",69,69,69,67,28],["J","Tigre","Argentina Primera División",69,69,69,66,31],["J","Instituto de Córdoba","Argentina Primera División",69,69,68,68,27],["J","SD Eibar","Spain Segunda División",69,69,68,68,29],["J","Austin FC","USA Major League Soccer",69,69,68,67,26],["J","Real Zaragoza","Spain Segunda División",69,69,67,69,37],["J","EC Vitória","CONMEBOL Sudamericana",69,68,70,70,0],["J","Qarabağ FK","Rest of World",69,68,70,69,26],["J","Unión de Santa Fe","Argentina Primera División",69,68,70,69,28],["J","Orlando City SC","USA Major League Soccer",69,68,70,68,26],["J","Modena","Italy Serie B",69,68,69,70,28],["J","Karlsruher SC","Germany 2. Bundesliga",69,68,69,69,30],["J","Real Valladolid","Spain Segunda División",69,68,69,69,35],["J","SK Rapid","Austria Bundesliga",69,68,69,69,32],["J","CD Leganés","Spain Segunda División",69,68,69,68,29],["J","Empoli","Italy Serie B",69,68,69,68,29],["J","Go Ahead Eagles","Holland Eredivisie",69,68,69,68,30],["J","Holstein Kiel","Germany 2. Bundesliga",69,68,68,69,30],["K","Stade de Reims","France Ligue 2",69,68,68,68,24],["K","APOEL Nicosia FC","Rest of World",69,67,70,68,31],["K","OH Leuven","Belgium Pro League",69,67,69,70,28],["K","Arouca","Portugal Primeira Liga",69,67,69,69,27],["K","Charlton Athletic","England Championship",69,67,69,69,29],["K","Oxford United","England Championship",69,67,68,69,33],["K","Brøndby IF","Denmark Superliga",69,66,70,69,30],["K","Rio Ave","Portugal Primeira Liga",69,65,68,69,28],["K","Real Salt Lake","USA Major League Soccer",69,65,68,68,33],["K","Sint-Truiden","Belgium Pro League",69,64,70,68,25],["K","San Diego FC","USA Major League Soccer",68,73,68,62,29],["K","Sparta Rotterdam","Holland Eredivisie",68,73,67,67,29],["K","Tondela","Portugal Primeira Liga",68,72,66,67,27],["K","Buriram United","Rest of World",68,71,70,67,30],["K","Colorado Rapids","USA Major League Soccer",68,71,68,67,28],["K","FC Seoul","Korea K League 1",68,71,65,70,30],["K","1. FC Magdeburg","Germany 2. Bundesliga",68,70,68,68,34],["K","Montpellier HSC","France Ligue 2",68,70,67,69,28],["K","Universidad Católica del Ecuador","CONMEBOL Sudamericana",68,70,67,68,0],["K","Universitatea Cluj","Romania Liga I",68,70,67,68,30],["K","Sarmiento","Argentina Primera División",68,70,67,67,34],["K","Alverca","Portugal Primeira Liga",68,70,66,68,34],["K","Melgar FBC","CONMEBOL Sudamericana",68,70,66,67,0],["K","FCSB","Romania Liga I",68,69,71,66,29],["K","Al Ettifaq","Saudi Pro League",68,69,70,66,28],["K","Frosinone","Italy Serie B",68,69,69,68,30],["K","Kayserispor","Turkey Süper Lig",68,69,69,67,29],["K","Antalyaspor","Turkey Süper Lig",68,69,68,68,25],["K","Corendon Alanyaspor","Turkey Süper Lig",68,69,68,68,25],["K","Nacional da Madeira","Portugal Primeira Liga",68,69,68,68,29],["K","Cusco FC","CONMEBOL Libertadores",68,69,68,67,25],["K","Catanzaro","Italy Serie B",68,69,68,66,27],["K","Padova","Italy Serie B",68,69,68,66,32],["L","Çaykur Rizespor","Turkey Süper Lig",68,69,67,68,25],["L","Avellino","Italy Serie B",68,69,67,67,30],["L","Malmö FF","Sweden Allsvenskan",68,69,65,68,29],["L","Newell's Old Boys","Argentina Primera División",68,69,65,66,33],["L","1. FC Nürnberg","Germany 2. Bundesliga",68,68,69,68,30],["L","Hammarby IF","Sweden Allsvenskan",68,68,69,68,21],["L","Portland Timbers","USA Major League Soccer",68,68,69,68,25],["L","Bari","Italy Serie B",68,68,69,67,30],["L","FC Nordsjælland","Denmark Superliga",68,68,69,67,29],["L","Zulte Waregem","Belgium Pro League",68,68,69,66,28],["L","Ulsan HD FC","Korea K League 1",68,68,69,65,31],["L","Albacete Balompié","Spain Segunda División",68,68,68,68,31],["L","Daejeon Hana Citizen","Korea K League 1",68,68,68,68,35],["L","SK Brann","Norway Eliteserien",68,68,68,68,28],["L","Carrarese","Italy Serie B",68,68,68,67,29],["L","Cádiz CF","Spain Segunda División",68,68,68,67,31],["L","Fortuna Sittard","Holland Eredivisie",68,68,68,67,33],["L","Pogoń Szczecin","Poland Ekstraklasa",68,68,68,67,27],["L","Bolívar","CONMEBOL Libertadores",68,68,68,66,28],["L","Luton Town","England League One",68,68,67,68,26],["L","Spezia","Italy Serie B",68,68,67,68,29],["L","Banfield","Argentina Primera División",68,68,67,67,29],["L","Dender","Belgium Pro League",68,68,67,67,28],["L","Aldosivi","Argentina Primera División",68,68,65,67,32],["L","Estrela da Amadora","Portugal Primeira Liga",68,68,65,66,33],["L","Cesena","Italy Serie B",68,67,70,67,26],["L","Legia Warszawa","Poland Ekstraklasa",68,67,69,68,30],["L","Sturm Graz","Austria Bundesliga",68,67,69,68,28],["L","Südtirol","Italy Serie B",68,67,69,68,29],["L","Westerlo","Belgium Pro League",68,67,69,68,28],["L","sc Heerenveen","Holland Eredivisie",68,67,69,67,29],["L","Universitatea Craiova","Romania Liga I",68,67,68,69,27],["M","Arminia Bielefeld","Germany 2. Bundesliga",68,67,68,68,32],["M","Hibernian","Scotland Premiership",68,67,68,67,26],["M","SC Paderborn 07","Germany 2. Bundesliga",68,66,69,69,28],["M","FC Rapid","Romania Liga I",68,66,69,68,28],["M","Górnik Zabrze","Poland Ekstraklasa",68,66,69,68,25],["M","Aberdeen","Scotland Premiership",68,66,69,63,28],["M","Cardiff City","England League One",68,66,67,68,25],["M","Gimnasia y Esgrima La Plata","Argentina Primera División",68,66,67,68,31],["M","Cultural Leonesa","Spain Segunda División",68,66,67,67,30],["M","SV Elversberg","Germany 2. Bundesliga",68,65,69,68,27],["M","Pescara","Italy Serie B",68,65,69,67,30],["M","Moreirense","Portugal Primeira Liga",68,65,68,68,26],["M","FC St. Gallen","Switzerland Super League",68,65,68,67,32],["M","Rosenborg BK","Norway Eliteserien",68,64,69,67,26],["M","St. Louis City SC","USA Major League Soccer",68,64,69,65,28],["M","Randers FC","Denmark Superliga",68,64,68,68,26],["M","Shanghai Port","China Super League",67,74,65,66,33],["M","SpVgg Greuther Fürth","Germany 2. Bundesliga",67,72,68,67,36],["M","FC Dallas","USA Major League Soccer",67,71,68,65,34],["M","D.C. United","USA Major League Soccer",67,71,65,67,26],["M","Universidad Central de Venezuela","CONMEBOL Libertadores",67,70,66,66,28],["M","Guaraní (Paraguay)","CONMEBOL Sudamericana",67,69,67,65,0],["M","Cercle Brugge","Belgium Pro League",67,69,66,67,27],["M","Gençlerbirliği","Turkey Süper Lig",67,69,66,67,27],["M","Red Bull New York","USA Major League Soccer",67,69,66,62,31],["M","Mantova","Italy Serie B",67,69,65,65,31],["M","Philadelphia Union","USA Major League Soccer",67,68,68,66,26],["M","Deportes Iquique","CONMEBOL Sudamericana",67,68,67,69,0],["M","Fatih Karagümrük S.K.","Turkey Süper Lig",67,68,67,68,28],["M","Audax Italiano","CONMEBOL Sudamericana",67,68,67,67,28],["M","Cerro Largo","CONMEBOL Sudamericana",67,68,67,67,0],["M","Dynamo Dresden","Germany 2. Bundesliga",67,68,67,67,28],["N","NAC Breda","Holland Eredivisie",67,68,67,67,27],["N","Austria Wien","Austria Bundesliga",67,68,66,68,32],["N","FC Groningen","Holland Eredivisie",67,68,66,68,30],["N","Godoy Cruz","Argentina Primera División",67,68,66,67,18],["N","Heracles Almelo","Holland Eredivisie",67,68,66,66,34],["N","Blau-Weiß Linz","Austria Bundesliga",67,68,66,65,30],["N","Sheffield Wednesday","England Championship",67,68,65,66,35],["N","Dinamo București","Romania Liga I",67,67,69,68,27],["N","Mjällby AIF","Sweden Allsvenskan",67,67,68,69,29],["N","Cracovia","Poland Ekstraklasa",67,67,68,68,28],["N","FC Sion","Switzerland Super League",67,67,67,68,28],["N","AD Ceuta","Spain Segunda División",67,67,67,67,31],["N","Eintracht Braunschweig","Germany 2. Bundesliga",67,67,67,67,28],["N","Preußen Münster","Germany 2. Bundesliga",67,67,67,67,34],["N","ESTAC Troyes","France Ligue 2",67,67,67,66,32],["N","Molde FK","Norway Eliteserien",67,67,67,66,28],["N","PEC Zwolle","Holland Eredivisie",67,67,67,66,32],["N","SD Huesca","Spain Segunda División",67,67,67,66,29],["N","AVS Futebol SAD","Portugal Primeira Liga",67,67,66,68,24],["N","FC Andorra","Spain Segunda División",67,67,66,67,27],["N","USL Dunkerque","France Ligue 2",67,67,66,67,29],["N","CD Mirandés","Spain Segunda División",67,67,66,66,36],["N","Reggiana","Italy Serie B",67,67,66,66,30],["N","CFR Cluj","Romania Liga I",67,66,68,66,28],["N","GKS Katowice","Poland Ekstraklasa",67,66,67,67,31],["N","Juve Stabia","Italy Serie B",67,66,67,67,28],["N","Wolfsberger AC","Austria Bundesliga",67,66,67,67,30],["N","Bolton Wanderers","England League One",67,66,67,66,28],["N","Entella","Italy Serie B",67,66,67,66,27],["N","Huddersfield Town","England League One",67,66,67,66,30],["N","En Avant Guingamp","France Ligue 2",67,66,66,67,29],["N","Juventud de Las Piedras","CONMEBOL Sudamericana",67,66,66,67,32],["O","Palestino","CONMEBOL Sudamericana",67,66,66,66,25],["O","FC Lausanne-Sport","Switzerland Super League",67,65,68,67,27],["O","IF Elfsborg","Sweden Allsvenskan",67,65,68,67,26],["O","Viborg FF","Denmark Superliga",67,65,68,67,26],["O","San Jose Earthquakes","USA Major League Soccer",67,65,68,65,28],["O","Djurgårdens IF","Sweden Allsvenskan",67,65,67,65,24],["O","Amiens SC","France Ligue 2",67,65,66,64,34],["O","Red Star FC (FRANCE)","France Ligue 2",67,64,68,67,26],["O","RAAL La Louvière","Belgium Pro League",67,63,67,67,24],["O","BK Häcken","Sweden Allsvenskan",67,61,68,66,27],["O","Motherwell","Scotland Premiership",66,71,66,65,26],["O","Silkeborg IF","Denmark Superliga",66,70,65,66,27],["O","Cienciano","CONMEBOL Sudamericana",66,68,66,66,23],["O","Colo-Colo","CONMEBOL Libertadores",66,68,66,65,0],["O","CF Montréal","USA Major League Soccer",66,68,66,64,29],["O","Al Kholood","Saudi Pro League",66,68,64,66,32],["O","Motor Lublin","Poland Ekstraklasa",66,67,68,65,26],["O","Academia Puerto Cabello","CONMEBOL Sudamericana",66,67,67,66,30],["O","Club Atlético Grau","CONMEBOL Sudamericana",66,67,67,65,0],["O","Lechia Gdańsk","Poland Ekstraklasa",66,67,67,65,24],["O","Deportivo La Guaira","CONMEBOL Libertadores",66,67,66,67,28],["O","Wycombe Wanderers","England League One",66,67,66,66,28],["O","Stade Lavallois MFC","France Ligue 2",66,67,66,65,27],["O","Al Fayha","Saudi Pro League",66,67,65,67,31],["O","Always Ready","CONMEBOL Libertadores",66,67,65,66,25],["O","FC Luzern","Switzerland Super League",66,67,65,66,29],["O","O'Higgins","CONMEBOL Sudamericana",66,66,68,66,26],["O","FC Volendam","Holland Eredivisie",66,66,67,66,34],["O","Korona Kielce","Poland Ekstraklasa",66,66,67,66,28],["O","Odense Boldklub","Denmark Superliga",66,66,67,65,28],["O","Radomiak Radom","Poland Ekstraklasa",66,66,66,67,26],["O","Deportivo Cuenca","CONMEBOL Sudamericana",66,66,66,66,26],["P","Excelsior","Holland Eredivisie",66,66,66,66,26],["P","Macará","CONMEBOL Sudamericana",66,66,66,66,27],["P","Pohang Steelers","Korea K League 1",66,66,66,66,38],["P","Blackpool","England League One",66,66,66,65,25],["P","Hansa Rostock","Germany 3. Liga",66,66,65,66,27],["P","Vålerenga Fotball","Norway Eliteserien",66,66,65,66,23],["P","Zagłębie Lubin","Poland Ekstraklasa",66,66,65,66,28],["P","TSV 1860 München","Germany 3. Liga",66,66,65,65,34],["P","Montevideo City Torque","CONMEBOL Sudamericana",66,65,68,65,26],["P","Central Córdoba","Argentina Primera División",66,65,67,65,26],["P","Coquimbo Unido","CONMEBOL Libertadores",66,65,66,67,27],["P","Grenoble Foot 38","France Ligue 2",66,65,66,67,25],["P","Lincoln City","England League One",66,65,66,66,27],["P","Reading","England League One",66,65,66,66,33],["P","Stockport County","England League One",66,65,66,65,29],["P","Plymouth Argyle","England League One",66,65,65,66,27],["P","Clermont Foot","France Ligue 2",66,65,65,65,29],["P","Piast Gliwice","Poland Ekstraklasa",66,65,65,65,28],["P","IFK Göteborg","Sweden Allsvenskan",66,64,68,65,27],["P","FC Annecy","France Ligue 2",66,64,67,66,31],["P","Recoleta FC","CONMEBOL Sudamericana",66,64,67,66,38],["P","SC Bastia","France Ligue 2",66,64,67,66,31],["P","Boston River","CONMEBOL Sudamericana",66,64,67,64,31],["P","FC Thun","Switzerland Super League",66,64,66,67,28],["P","AIK","Sweden Allsvenskan",66,64,66,63,29],["P","FC Zürich","Switzerland Super League",66,64,64,65,34],["P","Telstar","Holland Eredivisie",66,63,66,66,30],["P","FC Botoșani","Romania Liga I",66,63,66,65,31],["P","GAIS","Sweden Allsvenskan",66,63,63,66,26],["P","Shanghai Shenhua","China Super League",66,62,67,66,31],["P","Carabobo FC","CONMEBOL Sudamericana",66,61,67,66,28],["P","Gangwon FC","Korea K League 1",66,60,67,66,38]];
+    const QUOTAS = {
+      32: { A: 1, B: 6, C: 4, D: 2, E: 2, FP: 1 },
+      64: { A: 2, B: 10, C: 8, D: 5, E: 5, FP: 2 }
+    };
+    const POTS = [
+      { key: 'A', label: 'Grupo A', groups: ['A'] },
+      { key: 'B', label: 'Grupo B', groups: ['B'] },
+      { key: 'C', label: 'Grupo C', groups: ['C'] },
+      { key: 'D', label: 'Grupo D', groups: ['D'] },
+      { key: 'E', label: 'Grupo E', groups: ['E'] },
+      { key: 'FP', label: 'Grupos F–P', groups: ['F','G','H','I','J','K','L','M','N','O','P'] }
+    ];
+
+    const LEAGUE_FLAGS = {
+      'Spain Primera División': '🇪🇸',
+      'Spain Segunda División': '🇪🇸',
+      'England Premier League': '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+      'England Championship': '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+      'England League One': '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+      'France Ligue 1': '🇫🇷',
+      'France Ligue 2': '🇫🇷',
+      'Germany 1. Bundesliga': '🇩🇪',
+      'Germany 2. Bundesliga': '🇩🇪',
+      'Germany 3. Liga': '🇩🇪',
+      'Italy Serie A': '🇮🇹',
+      'Italy Serie B': '🇮🇹',
+      'Portugal Primeira Liga': '🇵🇹',
+      'Holland Eredivisie': '🇳🇱',
+      'Turkey Süper Lig': '🇹🇷',
+      'Saudi Pro League': '🇸🇦',
+      'Argentina Primera División': '🇦🇷',
+      'Scotland Premiership': '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+      'Belgium Pro League': '🇧🇪',
+      'USA Major League Soccer': '🇺🇸',
+      'Denmark Superliga': '🇩🇰',
+      'Norway Eliteserien': '🇳🇴',
+      'Switzerland Super League': '🇨🇭',
+      'Poland Ekstraklasa': '🇵🇱',
+      'Austria Bundesliga': '🇦🇹',
+      'Korea K League 1': '🇰🇷',
+      'Romania Liga I': '🇷🇴',
+      'Sweden Allsvenskan': '🇸🇪',
+      'China Super League': '🇨🇳'
+    };
+
+    const TEAM_FLAGS = {
+      'Olympiacos': '🇬🇷',
+      'AEK': '🇬🇷',
+      'PAOK': '🇬🇷',
+      'Panathinaikos': '🇬🇷',
+      'Slavia Praha': '🇨🇿',
+      'Sparta Praha': '🇨🇿',
+      'Viktoria Plzeň': '🇨🇿',
+      'Dinamo Zagreb': '🇭🇷',
+      'Hajduk Split': '🇭🇷',
+      'Shakhtar Donetsk': '🇺🇦',
+      'Dynamo Kyiv': '🇺🇦',
+      'Ferencvárosi TC': '🇭🇺',
+      'Al Ain FC (UAE)': '🇦🇪',
+      'Qarabağ FK': '🇦🇿',
+      'APOEL Nicosia FC': '🇨🇾',
+      'Buriram United': '🇹🇭',
+      'Flamengo': '🇧🇷',
+      'Palmeiras': '🇧🇷',
+      'Atlético Mineiro': '🇧🇷',
+      'Botafogo': '🇧🇷',
+      'Santos': '🇧🇷',
+      'RB Bragantino': '🇧🇷',
+      'Internacional': '🇧🇷',
+      'Corinthians': '🇧🇷',
+      'São Paulo': '🇧🇷',
+      'Cruzeiro': '🇧🇷',
+      'Bahia': '🇧🇷',
+      'Fluminense': '🇧🇷',
+      'Grêmio': '🇧🇷',
+      'Fortaleza': '🇧🇷',
+      'Mirassol': '🇧🇷',
+      'Vasco da Gama': '🇧🇷',
+      'EC Vitória': '🇧🇷',
+      'Atlético Nacional': '🇨🇴',
+      'Independiente Santa Fe': '🇨🇴',
+      'Junior de Barranquilla': '🇨🇴',
+      'América de Cali': '🇨🇴',
+      'Millonarios': '🇨🇴',
+      'Independiente Medellín': '🇨🇴',
+      'Once Caldas': '🇨🇴',
+      'Atlético Bucaramanga': '🇨🇴',
+      'Deportes Tolima': '🇨🇴',
+      'Peñarol': '🇺🇾',
+      'Nacional': '🇺🇾',
+      'Cerro Largo': '🇺🇾',
+      'Juventud de Las Piedras': '🇺🇾',
+      'Montevideo City Torque': '🇺🇾',
+      'Boston River': '🇺🇾',
+      'Cerro Porteño': '🇵🇾',
+      'Olimpia Asunción': '🇵🇾',
+      'Libertad': '🇵🇾',
+      'Guaraní (Paraguay)': '🇵🇾',
+      'Recoleta FC': '🇵🇾',
+      'Universidad de Chile': '🇨🇱',
+      'Universidad Católica': '🇨🇱',
+      'Deportes Iquique': '🇨🇱',
+      'Audax Italiano': '🇨🇱',
+      'Palestino': '🇨🇱',
+      'Colo-Colo': '🇨🇱',
+      "O'Higgins": '🇨🇱',
+      'Coquimbo Unido': '🇨🇱',
+      'Universitario de Deportes': '🇵🇪',
+      'Alianza Lima': '🇵🇪',
+      'Sporting Cristal': '🇵🇪',
+      'Melgar FBC': '🇵🇪',
+      'Cusco FC': '🇵🇪',
+      'Cienciano': '🇵🇪',
+      'Club Atlético Grau': '🇵🇪',
+      'Independiente del Valle': '🇪🇨',
+      'LDU Quito': '🇪🇨',
+      'Barcelona SC Guayaquil': '🇪🇨',
+      'Universidad Católica del Ecuador': '🇪🇨',
+      'Deportivo Cuenca': '🇪🇨',
+      'Macará': '🇪🇨',
+      'Bolívar': '🇧🇴',
+      'Always Ready': '🇧🇴',
+      'Universidad Central de Venezuela': '🇻🇪',
+      'Academia Puerto Cabello': '🇻🇪',
+      'Deportivo La Guaira': '🇻🇪',
+      'Carabobo FC': '🇻🇪',
+      'Vancouver Whitecaps': '🇨🇦',
+      'Toronto FC': '🇨🇦',
+      'CF Montréal': '🇨🇦',
+      'Cardiff City': '🏴󠁧󠁢󠁷󠁬󠁳󠁿',
+      'Swansea City': '🏴󠁧󠁢󠁷󠁬󠁳󠁿',
+      'Wrexham': '🏴󠁧󠁢󠁷󠁬󠁳󠁿',
+      'AS Monaco': '🇲🇨'
+    };
+
+    const FLAG_TO_ES_CODE = {
+      '🇪🇸': 'ES',
+      '🏴󠁧󠁢󠁥󠁮󠁧󠁿': 'IN',
+      '🇫🇷': 'FR',
+      '🇩🇪': 'AL',
+      '🇮🇹': 'IT',
+      '🇵🇹': 'PT',
+      '🇳🇱': 'PB',
+      '🇹🇷': 'TU',
+      '🇸🇦': 'AS',
+      '🇦🇷': 'AR',
+      '🏴󠁧󠁢󠁳󠁣󠁴󠁿': 'ES',
+      '🇧🇪': 'BE',
+      '🇺🇸': 'EE',
+      '🇩🇰': 'DI',
+      '🇳🇴': 'NO',
+      '🇨🇭': 'SU',
+      '🇵🇱': 'PO',
+      '🇦🇹': 'AU',
+      '🇰🇷': 'CO',
+      '🇷🇴': 'RU',
+      '🇸🇪': 'SU',
+      '🇨🇳': 'CH',
+      '🇬🇷': 'GR',
+      '🇨🇿': 'CH',
+      '🇭🇷': 'CR',
+      '🇺🇦': 'UC',
+      '🇭🇺': 'HU',
+      '🇦🇪': 'EA',
+      '🇦🇿': 'AZ',
+      '🇨🇾': 'CH',
+      '🇹🇭': 'TA',
+      '🇧🇷': 'BR',
+      '🇨🇴': 'CO',
+      '🇺🇾': 'UR',
+      '🇵🇾': 'PA',
+      '🇨🇱': 'CH',
+      '🇵🇪': 'PE',
+      '🇪🇨': 'EC',
+      '🇧🇴': 'BO',
+      '🇻🇪': 'VE',
+      '🇨🇦': 'CA',
+      '🏴󠁧󠁢󠁷󠁬󠁳󠁿': 'GA',
+      '🇲🇨': 'MO'
+    };
+
+    function getTeamFlag(team) {
+      if (!team) return '';
+      return TEAM_FLAGS[team[1]] || LEAGUE_FLAGS[team[2]] || '🏳️';
+    }
+
+    function getTeamCountryEs(team) {
+      if (!team) return '';
+      const flag = getTeamFlag(team);
+      if (team[2] === 'Scotland Premiership') return 'ES';
+      if (team[2] === 'Switzerland Super League') return 'SZ';
+      if (team[2] === 'Sweden Allsvenskan') return 'SU';
+      if (team[2] === 'Czechia' || flag === '🇨🇿') return 'CH';
+      return FLAG_TO_ES_CODE[flag] || 'OT';
+    }
+
+    const I18N = {
+      es: {
+        title: 'TORNEO DE PRIMOS',
+        sub: 'Solo masculinos (499 clubes) · Grupo A CAL ≥ 82 · Bloqueo global',
+        t32: '32 equipos',
+        t64: '64 equipos',
+        dbBtn: 'Ver grupos (BD)',
+        copyBtn: 'Copiar lista',
+        resetBtn: 'Reiniciar',
+        langToggle: 'FR',
+        turn: 'Turno',
+        progress: (done, total, avail) => `${done} / ${total} seleccionados · ${avail} disponibles`,
+        potLabel: (k) => k === 'FP' ? 'Grupos F–P' : `Grupo ${k}`,
+        potLeft: (rem, q) => `Faltan ${rem} / ${q}`,
+        readyTitle: 'Listo para sortear',
+        doneTitle: '¡Draft completado!',
+        readyMeta: (name) => `Turno de ${name} · Grupo al azar (no lleno)`,
+        groupRoulette: (groupLabel) => `Eligiendo grupo · ${groupLabel}`,
+        spinning: 'Sorteando...',
+        drawBtn: 'Sortear',
+        confirmBtn: 'Confirmar',
+        skipBtn: 'Skip',
+        skips: (n) => `Skips: ${n}/7`,
+        avg: (count, total, avg) => `${count}/${total} · Media ${avg}`,
+        emptySlot: 'Por rellenar…',
+        copied: 'Lista copiada al portapapeles',
+        copyErr: 'No se pudo copiar',
+        resetToast: 'Draft reiniciado',
+        assignedToast: (name) => `${name} asignado`,
+        lockToast: 'Confirma o haz Skip para pasar de turno',
+        noPotsToast: 'No hay grupos con cupos disponibles',
+        noClubsToast: 'No quedan clubes disponibles',
+        noSkipsToast: 'Sin skips disponibles',
+        modalTitle: 'Base de datos por grupos (A–P)',
+        closeBtn: 'Cerrar',
+        searchPlaceholder: 'Buscar equipo o liga...',
+        modalSub: (found, used) => `${found} clubes encontrados · ${used} ya elegidos en el draft`,
+        chosenTag: 'Elegido',
+        groupLabel: (b) => b === 'FP' ? 'Grupos F–P' : `Grupo ${b}`,
+        groupCount: (shown, total) => `${shown} de ${total} en esta página`,
+        prevPage: 'Anterior',
+        nextPage: 'Siguiente',
+        pageInfo: (page, total, count) => count
+          ? `Página ${page} de ${total} (máx. 11/grupo · ${count} visibles)`
+          : 'Página 1 de 1 (0 de 0)',
+        noMatches: 'No hay clubes que coincidan con el filtro.'
+      },
+      fr: {
+        title: 'TOURNOI DES COUSINS',
+        sub: 'Hommes uniquement (499 clubs) · Groupe A CAL ≥ 82 · Verrouillage global',
+        t32: '32 équipes',
+        t64: '64 équipes',
+        dbBtn: 'Voir groupes (BD)',
+        copyBtn: 'Copier liste',
+        resetBtn: 'Réinitialiser',
+        langToggle: 'ES',
+        turn: 'Tour',
+        progress: (done, total, avail) => `${done} / ${total} sélectionnés · ${avail} disponibles`,
+        potLabel: (k) => k === 'FP' ? 'Groupes F–P' : `Groupe ${k}`,
+        potLeft: (rem, q) => `Reste ${rem} / ${q}`,
+        readyTitle: 'Prêt pour le tirage',
+        doneTitle: 'Draft terminé !',
+        readyMeta: (name) => `Tour de ${name} · Groupe aléatoire (non complet)`,
+        groupRoulette: (groupLabel) => `Choix du groupe · ${groupLabel}`,
+        spinning: 'Tirage en cours...',
+        drawBtn: 'Tirer',
+        confirmBtn: 'Confirmer',
+        skipBtn: 'Passer',
+        skips: (n) => `Passes : ${n}/7`,
+        avg: (count, total, avg) => `${count}/${total} · Moy. ${avg}`,
+        emptySlot: 'À remplir…',
+        copied: 'Liste copiée dans le presse-papiers',
+        copyErr: 'Impossible de copier',
+        resetToast: 'Draft réinitialisé',
+        assignedToast: (name) => `${name} attribué`,
+        lockToast: 'Confirmez ou passez pour changer de tour',
+        noPotsToast: 'Aucun groupe avec places disponibles',
+        noClubsToast: 'Plus de clubs disponibles',
+        noSkipsToast: 'Plus de passes disponibles',
+        modalTitle: 'Base de données par groupes (A–P)',
+        closeBtn: 'Fermer',
+        searchPlaceholder: 'Rechercher un club ou une ligue...',
+        modalSub: (found, used) => `${found} clubs trouvés · ${used} déjà choisis dans le draft`,
+        chosenTag: 'Choisi',
+        groupLabel: (b) => b === 'FP' ? 'Groupes F–P' : `Groupe ${b}`,
+        groupCount: (shown, total) => `${shown} sur ${total} sur cette page`,
+        prevPage: 'Précédent',
+        nextPage: 'Suivant',
+        pageInfo: (page, total, count) => count
+          ? `Page ${page} sur ${total} (max. 11/groupe · ${count} visibles)`
+          : 'Page 1 sur 1 (0 sur 0)',
+        noMatches: 'Aucun club ne correspond au filtre.'
+      }
+    };
+
+    let state = {
+      lang: 'es',
+      format: 32,
+      turn: 0,
+      selectedPot: 'A',
+      names: ['Flo', 'Hugo'],
+      skipsLeft: [7, 7],
+      picks: [[], []],
+      usedNames: [],
+      pending: null,
+      drawing: false,
+      drawLockedTurn: null
+    };
+
+    function t() { return I18N[state.lang] || I18N.es; }
+
+    function toggleLang() {
+      if (state.drawing) return;
+      state.lang = state.lang === 'es' ? 'fr' : 'es';
+      document.documentElement.lang = state.lang;
+      saveState();
+      render();
+      if (document.getElementById('dbModal').classList.contains('open')) renderDbModal();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function saveState() {
+      try { localStorage.setItem('fc26_draft_state_v1', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('fc26_draft_state_v1');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.format === 32 || parsed.format === 64)) {
+          state = Object.assign(state, parsed);
+          state.pending = null;
+          state.drawing = false;
+          if (!Array.isArray(state.skipsLeft) || state.skipsLeft.length !== 2) {
+            state.skipsLeft = [7, 7];
+          }
+        }
+      } catch (e) {}
+    }
+
+    function setFormat(fmt) {
+      if (state.drawing) return;
+      state.format = fmt;
+      resetDraft(false);
+    }
+
+    function resetDraft(notify = true) {
+      state.turn = 0;
+      state.selectedPot = 'A';
+      state.skipsLeft = [7, 7];
+      state.picks = [[], []];
+      state.usedNames = [];
+      state.pending = null;
+      state.drawing = false;
+      state.drawLockedTurn = null;
+      saveState();
+      render();
+      if (notify) showToast(t().resetToast);
+    }
+
+    function updateNames() {
+      state.names[0] = (document.getElementById('name0').value || 'Flo').trim() || 'Flo';
+      state.names[1] = (document.getElementById('name1').value || 'Hugo').trim() || 'Hugo';
+      saveState();
+      renderTurnPill();
+    }
+
+    function potQuota(key) { return QUOTAS[state.format][key]; }
+    function playerPotCount(playerIdx, key) { return state.picks[playerIdx].filter(p => p.pot === key).length; }
+    function remainingInPot(playerIdx, key) { return Math.max(0, potQuota(key) - playerPotCount(playerIdx, key)); }
+    function totalPerPlayer() { return state.format / 2; }
+
+    function ensureValidPot() {
+      if (remainingInPot(state.turn, state.selectedPot) > 0) return;
+      const next = POTS.find(p => remainingInPot(state.turn, p.key) > 0);
+      if (next) state.selectedPot = next.key;
+    }
+
+    function poolForPot(key) {
+      const pot = POTS.find(p => p.key === key);
+      const used = new Set(state.usedNames);
+      return TEAMS.filter(team => pot.groups.includes(team[0]) && !used.has(team[1]));
+    }
+
+    function potRatingRange(key) {
+      const pot = POTS.find(p => p.key === key);
+      if (!pot) return null;
+      const ratings = TEAMS
+        .filter(team => pot.groups.includes(team[0]))
+        .map(team => team[3]);
+      if (!ratings.length) return null;
+      return { min: Math.min(...ratings), max: Math.max(...ratings) };
+    }
+
+    function availablePotsForTurn(playerIdx) {
+      return POTS.filter(p => remainingInPot(playerIdx, p.key) > 0 && poolForPot(p.key).length > 0);
+    }
+
+    function startDraw() {
+      if (state.drawing) return;
+      if (state.drawLockedTurn === state.turn && state.pending) {
+        showToast(t().lockToast);
+        return;
+      }
+      const avail = availablePotsForTurn(state.turn);
+      if (!avail.length) { showToast(t().noPotsToast); return; }
+
+      const chosenPotKey = avail[Math.floor(Math.random() * avail.length)].key;
+      state.drawing = true;
+      state.drawLockedTurn = state.turn;
+      state.pending = null;
+      renderButtons();
+
+      const groupDuration = 950;
+      const groupStart = performance.now();
+      let lastGroupTick = 0;
+      let activeGroupKey = avail[0].key;
+
+      function highlightGroup(key, locked = false) {
+        const btns = document.querySelectorAll('#potGrid .pot-btn');
+        btns.forEach(btn => {
+          btn.classList.remove('roulette', 'locked-group');
+          if (btn.dataset.potKey === key) {
+            btn.classList.add(locked ? 'locked-group' : 'roulette');
+          }
+        });
+        document.getElementById('clubName').textContent = t().groupLabel(key);
+        document.getElementById('clubMeta').textContent = t().groupRoulette(t().groupLabel(key));
+        document.getElementById('clubStats').innerHTML = '';
+      }
+
+      function groupFrame(now) {
+        const elapsed = now - groupStart;
+        const progress = Math.min(1, elapsed / groupDuration);
+        const eased = 1 - Math.pow(1 - progress, 2.4);
+        const interval = 65 + eased * 180;
+
+        if (now - lastGroupTick >= interval || progress >= 1) {
+          lastGroupTick = now;
+          if (progress < 1) {
+            const candidates = avail.map(p => p.key).filter(k => k !== activeGroupKey);
+            activeGroupKey = candidates.length
+              ? candidates[Math.floor(Math.random() * candidates.length)]
+              : chosenPotKey;
+            highlightGroup(activeGroupKey, false);
+          } else {
+            activeGroupKey = chosenPotKey;
+            state.selectedPot = chosenPotKey;
+            saveState();
+            render();
+            highlightGroup(chosenPotKey, true);
+            setTimeout(() => runTeamDraw(chosenPotKey), 1000);
+            return;
+          }
+        }
+        requestAnimationFrame(groupFrame);
+      }
+
+      requestAnimationFrame(groupFrame);
+    }
+
+    function runTeamDraw(chosenPotKey) {
+      const pool = poolForPot(chosenPotKey);
+      if (!pool.length) {
+        state.drawing = false;
+        state.drawLockedTurn = null;
+        render();
+        showToast(t().noClubsToast);
+        return;
+      }
+
+      const duration = 2000;
+      const startTime = performance.now();
+      let lastTick = 0;
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - progress, 3.2);
+        const interval = 45 + eased * 360;
+
+        if (now - lastTick >= interval || progress >= 1) {
+          lastTick = now;
+          const candidate = pool[Math.floor(Math.random() * pool.length)];
+          renderReveal(candidate, chosenPotKey, true);
+          if (progress >= 1) {
+            state.drawing = false;
+            state.pending = { pot: chosenPotKey, team: candidate };
+            const box = document.getElementById('revealBox');
+            box.classList.add('flash');
+            setTimeout(() => box.classList.remove('flash'), 650);
+            renderReveal(candidate, chosenPotKey, false);
+            renderButtons();
+            return;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function confirmPick() {
+      if (!state.pending || state.drawing) return;
+      const { pot, team } = state.pending;
+      state.picks[state.turn].push({ pot, team });
+      state.usedNames.push(team[1]);
+      state.pending = null;
+      state.drawLockedTurn = null;
+
+      const other = 1 - state.turn;
+      if (state.picks[other].length < totalPerPlayer()) {
+        state.turn = other;
+      }
+      ensureValidPot();
+      saveState();
+      render();
+      showToast(t().assignedToast(team[1]));
+    }
+
+    function skipPick() {
+      if (!state.pending || state.drawing) return;
+      if (state.skipsLeft[state.turn] <= 0) { showToast(t().noSkipsToast); return; }
+      state.skipsLeft[state.turn] -= 1;
+      state.pending = null;
+      saveState();
+      render();
+      startDraw();
+    }
+
+    function renderReveal(team, potKey, isSpinning) {
+      document.getElementById('clubName').textContent = team[1];
+      document.getElementById('clubMeta').textContent = `${team[2]} · ${t().groupLabel(team[0])}${isSpinning ? ` · ${t().spinning}` : ''}`;
+      document.getElementById('clubStats').innerHTML = `
+        <span class="chip">CAL ${team[3]}</span>
+        <span class="chip">ATQ ${team[4]}</span>
+        <span class="chip">MED ${team[5]}</span>
+        <span class="chip">DEF ${team[6]}</span>
+      `;
+    }
+
+    function renderTurnPill() {
+      const pill = document.getElementById('turnPill');
+      const name = (state.names[state.turn] || '').toUpperCase();
+      const color = state.turn === 0 ? 'var(--flo)' : 'var(--hugo)';
+      pill.textContent = name;
+      pill.style.color = color;
+      pill.style.textShadow = `0 0 18px ${state.turn === 0 ? 'rgba(250,204,21,0.55)' : 'rgba(248,250,252,0.48)'}`;
+    }
+
+    function renderButtons() {
+      const totalPicks = state.picks[0].length + state.picks[1].length;
+      const done = totalPicks >= state.format;
+      const hasAnySpace = availablePotsForTurn(state.turn).length > 0;
+      const lockedForTurn = state.drawLockedTurn === state.turn || Boolean(state.pending);
+      document.getElementById('btnDraw').disabled = state.drawing || done || !hasAnySpace || lockedForTurn;
+      document.getElementById('btnConfirm').disabled = state.drawing || !state.pending;
+      document.getElementById('btnSkip').disabled = state.drawing || !state.pending || state.skipsLeft[state.turn] <= 0;
+    }
+
+    function render() {
+      const tr = t();
+      document.documentElement.lang = state.lang;
+      document.getElementById('headerTitle').textContent = tr.title;
+      document.getElementById('btn32').textContent = tr.t32;
+      document.getElementById('btn64').textContent = tr.t64;
+      document.getElementById('btnCopy').textContent = tr.copyBtn;
+      document.getElementById('btnReset').textContent = tr.resetBtn;
+      document.getElementById('btnLang').textContent = tr.langToggle;
+      document.getElementById('btnDraw').textContent = tr.drawBtn;
+      document.getElementById('btnConfirm').textContent = tr.confirmBtn;
+      document.getElementById('btnSkip').textContent = tr.skipBtn;
+      document.getElementById('dbModalTitle').textContent = tr.modalTitle;
+      document.getElementById('dbSearch').placeholder = tr.searchPlaceholder;
+      document.getElementById('dbPrevPage').textContent = tr.prevPage;
+      document.getElementById('dbNextPage').textContent = tr.nextPage;
+      document.querySelector('#dbModal .modal-head .btn-danger').textContent = tr.closeBtn;
+
+      document.getElementById('btn32').classList.toggle('active', state.format === 32);
+      document.getElementById('btn64').classList.toggle('active', state.format === 64);
+      document.getElementById('name0').value = state.names[0];
+      document.getElementById('name1').value = state.names[1];
+      renderTurnPill();
+
+      const totalPicks = state.picks[0].length + state.picks[1].length;
+      document.getElementById('progressText').textContent =
+        tr.progress(totalPicks, state.format, TEAMS.length - state.usedNames.length);
+
+      const potGrid = document.getElementById('potGrid');
+      potGrid.innerHTML = POTS.map(p => {
+        const rem = remainingInPot(state.turn, p.key);
+        const q = potQuota(p.key);
+        const active = state.selectedPot === p.key ? 'selected' : '';
+        const range = potRatingRange(p.key);
+        const rangeText = range ? `CAL ${range.min}–${range.max}` : '';
+        return `<button class="pot-btn ${active}" data-pot-key="${p.key}" onclick="selectPot('${p.key}')" ${rem <= 0 ? 'disabled' : ''}>
+          <div class="lbl">${tr.potLabel(p.key)}</div>
+          <div class="rng">${rangeText}</div>
+          <div class="cnt">${tr.potLeft(rem, q)}</div>
+        </button>`;
+      }).join('');
+
+      const qMap = QUOTAS[state.format];
+      for (let i = 0; i < 2; i++) {
+        const picks = state.picks[i];
+        const avg = picks.length ? (picks.reduce((a, b) => a + b.team[3], 0) / picks.length).toFixed(1) : '—';
+        document.getElementById(`skips${i}`).textContent = tr.skips(state.skipsLeft[i]);
+        document.getElementById(`count${i}`).textContent = tr.avg(picks.length, totalPerPlayer(), avg);
+
+        const byPot = { A: [], B: [], C: [], D: [], E: [], FP: [] };
+        for (const p of picks) {
+          if (byPot[p.pot]) byPot[p.pot].push(p);
+        }
+
+        const rowsHtml = POTS.map(potObj => {
+          const potKey = potObj.key;
+          const quota = qMap[potKey] || 0;
+          const labelPot = potKey === 'FP' ? 'F–P' : potKey;
+          const groupHeader = `<tr class="list-group-head"><td colspan="3">${tr.potLabel(potKey)} (${byPot[potKey].length}/${quota})</td></tr>`;
+          const slots = Array.from({ length: quota }, (_, idx) => {
+            const p = byPot[potKey][idx];
+            if (p) {
+              const countryEs = getTeamCountryEs(p.team);
+              return `<tr><td class="col-pot">${labelPot}</td><td title="${p.team[1]}">${p.team[1]} ${countryEs}</td><td class="col-cal">${p.team[3]}</td></tr>`;
+            }
+            return `<tr class="slot-empty"><td class="col-pot">${labelPot}</td><td>${tr.emptySlot}</td><td class="col-cal">—</td></tr>`;
+          }).join('');
+          return groupHeader + slots;
+        }).join('');
+        document.getElementById(`list${i}`).innerHTML = rowsHtml;
+      }
+
+      if (!state.pending && !state.drawing) {
+        document.getElementById('clubName').textContent = totalPicks >= state.format ? tr.doneTitle : tr.readyTitle;
+        document.getElementById('clubMeta').textContent = tr.readyMeta(state.names[state.turn]);
+        document.getElementById('clubStats').innerHTML = '';
+      }
+      renderButtons();
+    }
+
+    function selectPot(key) {
+      if (state.drawing) return;
+      state.selectedPot = key;
+      saveState();
+      render();
+      openDbModalForPot(key);
+    }
+
+    function formatPlayerText(i) {
+      const sorted = [...state.picks[i]].sort((a, b) => b.team[3] - a.team[3]);
+      const lines = sorted.map((p, idx) => `${idx + 1}. ${p.team[1]} ${getTeamCountryEs(p.team)} — ${p.team[2]} (CAL ${p.team[3]})`);
+      return `*${state.names[i]}*\n` + (lines.join('\n') || 'Sin equipos');
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          showToast(t().copied);
+        }).catch(() => {
+          fallbackCopyText(txt);
+        });
+      } else {
+        fallbackCopyText(txt);
+      }
+    }
+
+    function fallbackCopyText(txt) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(ok ? t().copied : t().copyErr);
+      } catch (e) {
+        showToast(t().copyErr);
+      }
+    }
+
+    function copyBoth() { copyText(`${formatPlayerText(0)}\n\n${formatPlayerText(1)}`); }
+
+    const FP_GROUPS = ['F','G','H','I','J','K','L','M','N','O','P'];
+    const DB_GROUP_PAGE_SIZE = 11;
+    let dbSelectedGroup = 'ALL';
+    let dbPage = 1;
+
+    function openDbModal(groupFilter = null) {
+      const modal = document.getElementById('dbModal');
+      if (groupFilter) dbSelectedGroup = groupFilter;
+      dbPage = 1;
+      modal.classList.add('open');
+      renderDbModal();
+      document.getElementById('dbSearch').focus();
+    }
+
+    function openDbModalForPot(potKey) {
+      const pot = POTS.find(p => p.key === potKey);
+      const grp = pot && pot.groups.length === 1 ? pot.groups[0] : (potKey === 'FP' ? 'FP' : 'ALL');
+      openDbModal(grp);
+    }
+
+    function closeDbModal() {
+      document.getElementById('dbModal').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'dbModal') closeDbModal();
+    }
+
+    function changeDbPage(delta) {
+      dbPage = Math.max(1, dbPage + delta);
+      renderDbModal();
+      const body = document.getElementById('dbBody');
+      if (body) body.scrollTop = 0;
+    }
+
+    function normalizeDbBucket(grp) {
+      return FP_GROUPS.includes(grp) ? 'FP' : grp;
+    }
+
+    function renderDbModal() {
+      const q = (document.getElementById('dbSearch')?.value || '').trim().toLowerCase();
+      const usedSet = new Set(state.usedNames);
+      const bucketsToShow = dbSelectedGroup === 'ALL'
+        ? ['A', 'B', 'C', 'D', 'E', 'FP']
+        : [normalizeDbBucket(dbSelectedGroup)];
+      const allowedRawGroups = new Set(
+        bucketsToShow.flatMap(b => b === 'FP' ? FP_GROUPS : [b])
+      );
+
+      const filtered = TEAMS.filter(team => {
+        if (!allowedRawGroups.has(team[0])) return false;
+        if (!q) return true;
+        return team[1].toLowerCase().includes(q) || team[2].toLowerCase().includes(q);
+      });
+
+      const allGrouped = new Map();
+      for (const bucket of bucketsToShow) allGrouped.set(bucket, []);
+      for (const team of filtered) {
+        const bucket = normalizeDbBucket(team[0]);
+        if (!allGrouped.has(bucket)) allGrouped.set(bucket, []);
+        allGrouped.get(bucket).push(team);
+      }
+
+      const maxGroupCount = Math.max(0, ...Array.from(allGrouped.values()).map(list => list.length));
+      const totalPages = Math.max(1, Math.ceil(maxGroupCount / DB_GROUP_PAGE_SIZE));
+      if (dbPage > totalPages) dbPage = totalPages;
+
+      const startIdx = (dbPage - 1) * DB_GROUP_PAGE_SIZE;
+      const pagedGrouped = new Map();
+      let renderedCount = 0;
+
+      for (const [bucket, list] of allGrouped.entries()) {
+        const slice = list.slice(startIdx, startIdx + DB_GROUP_PAGE_SIZE);
+        if (slice.length) {
+          pagedGrouped.set(bucket, slice);
+          renderedCount += slice.length;
+        }
+      }
+
+      const sections = Array.from(pagedGrouped.entries()).map(([bucket, list]) => {
+        const totalInGroup = allGrouped.get(bucket).length;
+        const bucketLabel = t().groupLabel(bucket);
+        const rows = list.map(team => {
+          const isUsed = usedSet.has(team[1]);
+          return `<tr class="${isUsed ? 'is-used' : ''}">
+            <td class="db-col-grp" style="font-weight:800;color:var(--gold)">${team[0]}</td>
+            <td class="db-col-team" title="${team[1]}">${team[1]}${isUsed ? `<span class="used-tag">${t().chosenTag}</span>` : ''}</td>
+            <td class="db-col-league sub" title="${team[2]}">${team[2]}</td>
+            <td class="db-col-stat" style="font-weight:700">${team[3]}</td>
+            <td class="db-col-stat">${team[4]}</td>
+            <td class="db-col-stat">${team[5]}</td>
+            <td class="db-col-stat">${team[6]}</td>
+          </tr>`;
+        }).join('');
+
+        return `
+          <div class="group-section">
+            <div class="group-header">
+              <span>${bucketLabel}</span>
+              <span class="sub">${t().groupCount(list.length, totalInGroup)}</span>
+            </div>
+            <div class="group-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="db-col-grp">Grp</th>
+                    <th class="db-col-team">Equipo</th>
+                    <th class="db-col-league">Liga</th>
+                    <th class="db-col-stat">CAL</th>
+                    <th class="db-col-stat">ATQ</th>
+                    <th class="db-col-stat">MED</th>
+                    <th class="db-col-stat">DEF</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('dbModalSub').textContent =
+        t().modalSub(filtered.length, state.usedNames.length);
+      document.getElementById('dbBody').innerHTML =
+        sections || `<div class="sub">${t().noMatches}</div>`;
+
+      document.getElementById('dbPageInfo').textContent = t().pageInfo(dbPage, totalPages, renderedCount);
+      document.getElementById('dbPrevPage').disabled = dbPage <= 1;
+      document.getElementById('dbNextPage').disabled = dbPage >= totalPages;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDbModal();
+    });
+
+    loadState();
+    ensureValidPot();
+    render();
+  </script>
+</body>
+</html>
